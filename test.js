@@ -1,8 +1,6 @@
-const Module = { register: (name, config) => console.log(`✅ Module ${name} would register`) };
+const Module = { register: (name) => console.log(`✅ Module ${name} would register`) };
+globalThis.Module = Module;
 
-$(document).ready = () => {};   // fake jQuery if needed
-
-// Now include the actual module file
-require('./MMM-PWSWeather.js');
+await import("./MMM-PWSWeather.js");
 
 console.log("File loaded without crashing");

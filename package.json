@@ -1,7 +1,8 @@
 {
   "name": "mmm-pwsweather",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "A [MagicMirror²](https://github.com/MagicMirrorOrg/MagicMirror) module that displays real-time weather data from your personal Weather Underground station. Includes a v2.35+ weather provider.",
+  "type": "module",
   "main": "MMM-PWSWeather.js",
   "scripts": {
     "test": "node test-pws-provider.js",
