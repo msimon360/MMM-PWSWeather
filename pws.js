@@ -1,6 +1,6 @@
-const Log = require("logger");
-const { getSunTimes, isDayTime } = require("../provider-utils");
-const HTTPFetcher = require("#http_fetcher");
+import Log from "logger";
+import { getSunTimes, isDayTime } from "../provider-utils.js";
+import HTTPFetcher from "#http_fetcher";
 
 // The weather module ignores a DOM update that arrives before its wrapper
 // exists, and the first paint then stays on "Loading". Deliver the same
@@ -10,6 +10,8 @@ const REDISPLAY_DELAYS_MS = [1000, 3000];
 /**
  * Server-side weather provider for Weather Underground Personal Weather Stations (PWS).
  * Compatible with MagicMirror² v2.35.0+ weather module.
+ * MagicMirror 2.39+ loads weather providers as ES modules (`"type": "module"`
+ * in defaultmodules/weather/package.json). This file must use import/export.
  * v2.38.0 requires `new HTTPFetcher({ url })`. This provider uses that shape
  * and falls back to the v2.35–v2.37 `(url, options)` constructor when needed.
  *
@@ -412,4 +414,4 @@ class PWSProvider {
 	}
 }
 
-module.exports = PWSProvider;
+export default PWSProvider;

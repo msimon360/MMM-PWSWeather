@@ -3,7 +3,7 @@
 A [MagicMirror²](https://github.com/MagicMirrorOrg/MagicMirror) module that displays real-time weather data from your __Personal Weather Station__ at [Weather Underground](https://www.wunderground.com).
 The **provider** can be used by the default weather module and other weather modules that support the `weatherProvider` configuration option.
 
-**Requires MagicMirror² v2.35.0+** for the weather provider (server-side provider API). Release 3.0.0 supports MagicMirror 2.38.0, which constructs `HTTPFetcher` with `{ url }` or `{ urlFactory }`, and still accepts the earlier `(url, options)` form.
+**Requires MagicMirror² v2.35.0+** for the weather provider (server-side provider API). Release 3.1.0 is an ES module so it loads after MagicMirror 2.39 (`defaultmodules/weather/package.json` has `"type": "module"`). It still supports MagicMirror 2.38 `HTTPFetcher({ url })` and the earlier `(url, options)` form.
 
 ## Screenshot
 ![MMM-PWSWeather](screenshots/ScreenshotPWSWeather.png)
@@ -39,6 +39,8 @@ Weather providers in MagicMirror² v2.35.0+ run as **server-side Node.js classes
 cp ~/MagicMirror/modules/MMM-PWSWeather/pws.js \
   ~/MagicMirror/defaultmodules/weather/providers/
 ```
+
+After a MagicMirror update, copy `pws.js` again (git will restore the stock providers directory). The provider must stay ESM (`import`/`export default`); CommonJS `require` fails with `require is not defined in ES module scope`.
 
 Then configure the weather module:
 
@@ -123,6 +125,14 @@ This means your API key is invalid or incorrectly entered. Check that:
 - Your API key is exactly 32 characters
 - There are no extra spaces or quotes in the config
 - Your API key is still active on Weather Underground
+
+### Current weather stuck on "Loading" after a MagicMirror update
+
+MagicMirror 2.39+ treats weather providers as ES modules. If `pm2 logs` shows:
+
+`require is not defined in ES module scope` for `defaultmodules/weather/providers/pws.js`
+
+copy this module's `pws.js` over that file again (`npm run install-provider` from `modules/MMM-PWSWeather`) and restart MagicMirror.
 
 ### Module shows "Loading PWS weather..." but never updates
 
