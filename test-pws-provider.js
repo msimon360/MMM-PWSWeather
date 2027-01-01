@@ -14,7 +14,7 @@ registerHooks({
     if (specifier === "../provider-utils.js" || specifier === "../provider-utils") {
       return { url: new URL("./test-mocks/provider-utils.js", import.meta.url).href, shortCircuit: true };
     }
-    if (specifier === "#http_fetcher") {
+    if (specifier === "#http_fetcher" || specifier.endsWith("/js/http_fetcher.mjs")) {
       return { url: new URL("./test-mocks/http-fetcher.js", import.meta.url).href, shortCircuit: true };
     }
     return nextResolve(specifier, context);

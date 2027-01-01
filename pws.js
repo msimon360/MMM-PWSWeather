@@ -1,6 +1,8 @@
 import Log from "logger";
 import { getSunTimes, isDayTime } from "../provider-utils.js";
-import HTTPFetcher from "#http_fetcher";
+// Resolve from providers/ against MagicMirror root. `#http_fetcher` is only
+// defined in the root package.json, not defaultmodules/weather/package.json.
+import HTTPFetcher from "../../../js/http_fetcher.mjs";
 
 // The weather module ignores a DOM update that arrives before its wrapper
 // exists, and the first paint then stays on "Loading". Deliver the same
